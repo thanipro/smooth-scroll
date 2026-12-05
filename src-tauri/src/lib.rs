@@ -1,5 +1,6 @@
 #[macro_use]
 mod logging;
+mod process;
 mod scroll;
 mod shortcuts;
 mod window;
@@ -109,9 +110,9 @@ fn open_accessibility_settings() {
     dbg_log!("open_accessibility_settings invoked");
     #[cfg(target_os = "macos")]
     {
-        let _ = std::process::Command::new("open")
-            .arg("x-apple.systempreferences:com.apple.preference.security?Privacy_Accessibility")
-            .spawn();
+        let mut cmd = std::process::Command::new("open");
+        cmd.arg("x-apple.systempreferences:com.apple.preference.security?Privacy_Accessibility");
+        crate::process::spawn_and_reap(cmd);
     }
 }
 

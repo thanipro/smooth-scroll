@@ -227,7 +227,9 @@ fn focus_or_toggle_app(name: &str, toggle: bool) {
         return;
     }
     // `open -a` launches if needed, otherwise activates and unhides.
-    let _ = std::process::Command::new("open").arg("-a").arg(name).spawn();
+    let mut cmd = std::process::Command::new("open");
+    cmd.arg("-a").arg(name);
+    crate::process::spawn_and_reap(cmd);
 }
 
 #[cfg(target_os = "macos")]
