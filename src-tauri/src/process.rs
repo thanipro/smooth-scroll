@@ -22,7 +22,9 @@ pub fn spawn_and_reap(mut cmd: Command) {
                 dbg_log!("spawn_and_reap: reaper thread failed: {e}");
             }
         }
-        Err(e) => dbg_log!("spawn_and_reap: {:?} failed: {e}", cmd.get_program()),
+        Err(e) => {
+            dbg_log!("spawn_and_reap: {:?} failed: {e}", cmd.get_program());
+        }
     }
 }
 
